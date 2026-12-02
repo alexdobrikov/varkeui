@@ -1,5 +1,11 @@
 # varkeui
 
+## 0.24.0
+
+### Minor Changes
+
+- e0e30f8: Avatar: фото грузится лениво (`loading="lazy"`, `decoding="async"`); новый проп `loading` — `eager` для аватара на первом экране.
+
 ## 0.23.0
 
 ### Minor Changes
