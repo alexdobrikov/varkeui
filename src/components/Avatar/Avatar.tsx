@@ -47,11 +47,17 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
    * @default md
    */
   size?: AvatarSize;
+  /**
+   * Когда грузить фото. По умолчанию лениво: аватары обычно идут списками, и фото за пределами
+   * экрана не должны отнимать канал у первого экрана. `eager` — для аватара на первом экране.
+   * @default lazy
+   */
+  loading?: 'lazy' | 'eager';
 }
 
 /** Аватар человека: фото или инициалы на цветном круге. */
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { name, src, size = 'md', className, style, ...rest },
+  { name, src, size = 'md', loading = 'lazy', className, style, ...rest },
   ref,
 ) {
   return (
@@ -64,7 +70,11 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
       className={cx('vui-avatar', `vui-avatar--${size}`, className)}
       style={{ ...(src ? null : { background: colorOf(name) }), ...style } as CSSProperties}
     >
-      {src ? <img alt="" src={src} /> : <span aria-hidden="true">{initials(name)}</span>}
+      {src ? (
+        <img alt="" decoding="async" loading={loading} src={src} />
+      ) : (
+        <span aria-hidden="true">{initials(name)}</span>
+      )}
     </span>
   );
 });
