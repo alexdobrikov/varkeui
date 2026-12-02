@@ -26,6 +26,18 @@ describe('Avatar', () => {
     expect(container.querySelector('img')).toHaveAttribute('src', '/a.jpg');
   });
 
+  it('loads the photo lazily unless asked otherwise', () => {
+    const { container } = render(
+      <>
+        <Avatar name="Anna" src="/a.jpg" />
+        <Avatar loading="eager" name="Ivan" src="/b.jpg" />
+      </>,
+    );
+    const [lazy, eager] = container.querySelectorAll('img');
+    expect(lazy).toHaveAttribute('loading', 'lazy');
+    expect(eager).toHaveAttribute('loading', 'eager');
+  });
+
   it('collapses the overflow into +N', () => {
     render(
       <AvatarGroup aria-label="Room" max={2}>
