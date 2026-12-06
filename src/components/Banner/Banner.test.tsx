@@ -16,6 +16,24 @@ describe('Banner', () => {
     expect(container.querySelector('.vui-banner__icon svg')).not.toBeNull();
   });
 
+  it('adds the size class only for non-default sizes', () => {
+    const { container, rerender } = render(<Banner>Text</Banner>);
+    expect(container.firstElementChild).not.toHaveClass('vui-banner--md');
+    rerender(<Banner size="sm">Text</Banner>);
+    expect(container.firstElementChild).toHaveClass('vui-banner--sm');
+  });
+
+  it('places the action beside the text with actionPosition="end"', () => {
+    const { container } = render(
+      <Banner actionPosition="end" action={<button type="button">Accept</button>}>
+        Text
+      </Banner>,
+    );
+    expect(container.firstElementChild).toHaveClass('vui-banner--action-end');
+    expect(container.querySelector('.vui-banner__body .vui-banner__action')).toBeNull();
+    expect(container.querySelector('.vui-banner > .vui-banner__action')).not.toBeNull();
+  });
+
   it('hides the icon with icon={null}', () => {
     const { container } = render(<Banner icon={null}>Text</Banner>);
     expect(container.querySelector('.vui-banner__icon')).toBeNull();

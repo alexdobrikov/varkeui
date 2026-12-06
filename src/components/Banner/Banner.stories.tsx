@@ -46,6 +46,25 @@ export const Tones: Story = {
   ),
 };
 
+export const Small: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 360 }}>
+      <Banner
+        size="sm"
+        tone="neutral"
+        icon={null}
+        actionPosition="end"
+        action={<Button size="sm">Accept</Button>}
+      >
+        We use cookies to keep the site working. Details are in the privacy policy
+      </Banner>
+      <Banner size="sm" tone="info" title="Tip">
+        Drag cards to reorder the list
+      </Banner>
+    </div>
+  ),
+};
+
 function ActionsDemo() {
   const [visible, setVisible] = useState(true);
   if (!visible)
