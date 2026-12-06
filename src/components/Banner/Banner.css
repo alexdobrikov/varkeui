@@ -34,6 +34,29 @@
   --vui-banner-tone: var(--vui-color-danger);
 }
 
+.vui-banner--sm {
+  --vui-banner-radius: 18px;
+  --vui-banner-icon-size: 22px;
+
+  gap: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.vui-banner--sm .vui-banner__body {
+  padding-top: 1px;
+}
+
+.vui-banner--sm .vui-banner__title {
+  font-size: 15px;
+}
+
+.vui-banner--sm .vui-banner__action {
+  margin-top: 10px;
+}
+
 .vui-banner__icon {
   display: flex;
   flex: none;
@@ -72,6 +95,16 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+/* Кнопка справа от текста: по центру высоты плашки, без отступа сверху. */
+.vui-banner--action-end {
+  align-items: center;
+}
+
+.vui-banner--action-end > .vui-banner__action {
+  flex: none;
+  margin-top: 0;
 }
 
 .vui-banner__close {
