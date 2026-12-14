@@ -1,0 +1,64 @@
+.vui-tooltip {
+  --vui-tooltip-gap: 8px;
+  --vui-tooltip-delay: 400ms;
+
+  position: relative;
+  display: inline-flex;
+}
+
+.vui-tooltip__bubble {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  box-sizing: border-box;
+  max-width: 240px;
+  width: max-content;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--vui-color-text);
+  color: var(--vui-color-bg);
+  font-family: var(--vui-font-family);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease,
+    visibility 0s linear 120ms;
+}
+
+.vui-tooltip--top .vui-tooltip__bubble {
+  bottom: calc(100% + var(--vui-tooltip-gap));
+}
+
+.vui-tooltip--bottom .vui-tooltip__bubble {
+  top: calc(100% + var(--vui-tooltip-gap));
+  transform: translate(-50%, -4px);
+}
+
+.vui-tooltip:has(:focus-visible) .vui-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: var(--vui-tooltip-delay);
+}
+
+@media (hover: hover) {
+  .vui-tooltip:hover .vui-tooltip__bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: var(--vui-tooltip-delay);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vui-tooltip__bubble {
+    transform: translate(-50%, 0);
+  }
+}

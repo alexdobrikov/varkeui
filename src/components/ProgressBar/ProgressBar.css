@@ -1,0 +1,68 @@
+.vui-progress {
+  --vui-progress-tone: var(--vui-color-info);
+  --vui-progress-height: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--vui-font-family);
+}
+
+.vui-progress--success {
+  --vui-progress-tone: var(--vui-color-success);
+}
+
+.vui-progress--accent {
+  --vui-progress-tone: var(--vui-color-accent);
+}
+
+.vui-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vui-progress__label {
+  min-width: 0;
+  color: var(--vui-color-text-muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.vui-progress__value {
+  margin-left: auto;
+  color: var(--vui-color-text);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  transition: color 300ms ease;
+}
+
+.vui-progress--success .vui-progress__value {
+  color: var(--vui-progress-tone);
+}
+
+.vui-progress__track {
+  overflow: hidden;
+  height: var(--vui-progress-height);
+  border-radius: 999px;
+  background: var(--vui-color-surface);
+}
+
+.vui-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--vui-progress-tone);
+  transition:
+    width 500ms ease,
+    background-color 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vui-progress__fill,
+  .vui-progress__value {
+    transition: none;
+  }
+}

@@ -29,3 +29,5 @@ export * from './components/Toast';
 export * from './icons';
 export * from './components/Select';
 export * from './components/StatusScreen';
+export * from './components/Tooltip';
+export * from './components/ProgressBar';
