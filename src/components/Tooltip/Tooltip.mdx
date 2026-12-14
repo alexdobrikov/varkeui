@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Tooltip.stories';
+import { Tooltip } from './Tooltip';
+
+<Meta of={Stories} />
+
+# Tooltip
+
+Короткая подсказка над кнопкой-иконкой: что она делает. Появляется при наведении и при фокусе с клавиатуры, с задержкой 400 мс.
+
+```tsx
+import { Tooltip } from 'varkeui';
+
+<Tooltip content="Удалить">
+  <IconButton aria-label="Удалить" icon={<TrashIcon />} />
+</Tooltip>;
+```
+
+<Canvas of={Stories.IconToolbar} />
+
+## Расположение
+
+`placement="bottom"` показывает подсказку под элементом — например, когда сверху её перекроет закреплённая шапка.
+
+<Canvas of={Stories.Bottom} />
+
+## Пропсы
+
+<ArgTypes of={Tooltip} />
+
+## Доступность
+
+- Если `content` совпадает с `aria-label` элемента, подсказка скрыта от скринридера, чтобы текст не звучал дважды.
+- Иначе подсказка получает `role="tooltip"`, а элемент — `aria-describedby`.
+- На сенсорных экранах подсказка не показывается: подпись для них — `aria-label`.

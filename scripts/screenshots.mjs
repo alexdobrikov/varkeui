@@ -26,7 +26,18 @@ const shots = [
   { name: 'list', story: 'components-list--onboarding' },
   { name: 'input-button', story: 'components-input--with-button' },
   { name: 'bento', story: 'components-bento--hobbies' },
+  { name: 'progress-bar', story: 'components-progressbar--tones' },
+  // Подсказка видна только при наведении, а снимок с обрезкой сбрасывает наведение: показываем её стилем.
+  {
+    name: 'tooltip',
+    story: 'components-tooltip--icon-toolbar',
+    selector: '#storybook-root [data-vui-theme] > *',
+    style:
+      '.vui-tooltip:has([aria-label="Удалить"]) .vui-tooltip__bubble { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: none; }',
+  },
 ];
+// ONLY=tooltip,progress-bar — переснять только эти картинки, остальные не трогать.
+const only = process.env.ONLY?.split(',').map((name) => name.trim());
 const themes = ['dark', 'light'];
 const padding = 24;
 
@@ -67,13 +78,16 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 800, deviceScaleFactor: 2 });
 
-  for (const { name, story, selector } of shots) {
+  for (const { name, story, selector, style } of shots.filter(
+    ({ name }) => !only || only.includes(name),
+  )) {
     for (const theme of themes) {
       await page.goto(`${base}/iframe.html?id=${story}&viewMode=story&globals=theme:${theme}`, {
         waitUntil: 'networkidle0',
       });
       const target = await page.waitForSelector(selector ?? '#storybook-root [data-vui-theme] > *');
       await page.evaluate(() => document.fonts.ready);
+      if (style) await page.addStyleTag({ content: style });
       const box = await target.evaluate((node, own) => {
         const rects = own ? [] : [...node.children].map((child) => child.getBoundingClientRect());
         if (!rects.length) rects.push(node.getBoundingClientRect());

@@ -30,3 +30,5 @@
 @import '../components/Sidebar/Sidebar.css';
 @import '../components/Select/Select.css';
 @import '../components/StatusScreen/StatusScreen.css';
+@import '../components/Tooltip/Tooltip.css';
+@import '../components/ProgressBar/ProgressBar.css';

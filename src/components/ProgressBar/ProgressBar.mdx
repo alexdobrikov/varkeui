@@ -1,0 +1,36 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './ProgressBar.stories';
+import { ProgressBar } from './ProgressBar';
+
+<Meta of={Stories} />
+
+# ProgressBar
+
+Шкала заполнения с процентом: сколько шагов пройдено из скольких.
+
+```tsx
+import { ProgressBar } from 'varkeui';
+
+<ProgressBar label="Уже заполнено" max={5} value={2} />;
+```
+
+<Canvas of={Stories.Tones} />
+
+## Цвет
+
+`tone="info"` — по умолчанию, `success` — когда всё готово (процент тоже становится зелёным), `accent` — нейтральный контрастный.
+
+## Без подписи
+
+`label` и `showValue={false}` убирают строку над шкалой.
+
+<Canvas of={Stories.BarOnly} />
+
+## Пропсы
+
+<ArgTypes of={ProgressBar} />
+
+## Доступность
+
+- Шкала — `role="progressbar"` с `aria-valuenow`, `aria-valuemax` и процентом в `aria-valuetext`.
+- Если подписи нет, передайте `aria-label` с тем, что измеряет шкала.
