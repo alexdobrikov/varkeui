@@ -11,7 +11,9 @@ const meta = {
     placement: 'top',
     children: <IconButton aria-label="Добавить" icon={<PlusIcon />} />,
   },
-  decorators: [(Story) => <div style={{ padding: 48 }}>{Story()}</div>],
+  decorators: [
+    (Story) => <div style={{ display: 'inline-block', padding: '48px 24px 16px' }}>{Story()}</div>,
+  ],
 } satisfies Meta<typeof Tooltip>;
 
 export default meta;

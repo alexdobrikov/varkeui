@@ -148,6 +148,24 @@ export function Shortcuts() {
   <img src="https://raw.githubusercontent.com/alexdobrikov/varkeui/main/docs/images/feedback-light.png" alt="Banner, Chip, Skeleton и Toast" width="500" />
 </picture>
 
+### [Tooltip](https://alexdobrikov.github.io/varkeui/?path=/docs/components-tooltip--docs)
+
+Подсказка над кнопкой-иконкой: появляется при наведении и при фокусе с клавиатуры, на сенсорных экранах не показывается.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alexdobrikov/varkeui/main/docs/images/tooltip-dark.png" />
+  <img src="https://raw.githubusercontent.com/alexdobrikov/varkeui/main/docs/images/tooltip-light.png" alt="Tooltip над кнопками-иконками" width="320" />
+</picture>
+
+### [ProgressBar](https://alexdobrikov.github.io/varkeui/?path=/docs/components-progressbar--docs)
+
+Шкала заполнения с подписью и процентом. Цвета `info`, `success` и `accent`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alexdobrikov/varkeui/main/docs/images/progress-bar-dark.png" />
+  <img src="https://raw.githubusercontent.com/alexdobrikov/varkeui/main/docs/images/progress-bar-light.png" alt="ProgressBar в трёх цветах" width="480" />
+</picture>
+
 ### [PromoCard](https://alexdobrikov.github.io/varkeui/?path=/docs/components-promocard--docs) и [PromoCarousel](https://alexdobrikov.github.io/varkeui/?path=/docs/components-promocarousel--docs)
 
 Промо-карточки с крупным заголовком, иллюстрацией и кнопкой, а также карусель, которая листает их по таймеру. На телефоне — свайп, на компьютере — стрелки.
