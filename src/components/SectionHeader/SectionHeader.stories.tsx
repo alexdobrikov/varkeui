@@ -61,6 +61,13 @@ export const WithSubtitleAndAction: Story = {
           </Button>
         }
       />
+      {/* Кнопка обычного размера выше заголовка: подзаголовок всё равно стоит вплотную. */}
+      <SectionHeader
+        title="Homework review"
+        count={15}
+        subtitle="Open a submission, check the auto score and leave feedback"
+        action={<Button variant="ghost">CSV</Button>}
+      />
     </div>
   ),
 };

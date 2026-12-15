@@ -99,7 +99,7 @@
   outline-offset: 4px;
 }
 
-/* Под заголовком на всю ширину — и под кнопкой тоже. */
+/* Под заголовком на всю ширину; рядом с кнопкой — см. --stacked ниже. */
 .vui-section-header__subtitle {
   grid-column: 1 / -1;
   grid-row: 2;
@@ -116,6 +116,17 @@
   flex: none;
   align-items: center;
   gap: 8px;
+}
+
+/* Подзаголовок и кнопка вместе. Кнопка выше строки заголовка (48 px против ~29 px) и раздвинула бы её,
+   отодвинув подзаголовок. Поэтому слот берёт высоту строки заголовка, кнопка центрируется по ней
+   и выступает вверх и вниз поровну. Подзаголовок тогда кончается перед кнопкой, чтобы не уйти под неё. */
+.vui-section-header--stacked .vui-section-header__action {
+  height: calc(var(--vui-section-header-font-size) * 1.2);
+}
+
+.vui-section-header--stacked .vui-section-header__subtitle {
+  grid-column: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
