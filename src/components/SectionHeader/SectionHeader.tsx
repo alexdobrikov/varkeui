@@ -89,7 +89,12 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(func
     <div
       ref={ref}
       {...rest}
-      className={cx('vui-section-header', `vui-section-header--${size}`, className)}
+      className={cx(
+        'vui-section-header',
+        `vui-section-header--${size}`,
+        subtitle != null && action != null && 'vui-section-header--stacked',
+        className,
+      )}
     >
       <div className="vui-section-header__titles">
         <Heading className="vui-section-header__title">

@@ -47,6 +47,17 @@ describe('SectionHeader', () => {
     expect(screen.getByRole('button', { name: 'All' })).toBeInTheDocument();
   });
 
+  it('marks the stacked layout only when subtitle and action meet', () => {
+    const { container, rerender } = render(
+      <SectionHeader title="Inbox" subtitle="Three new" action={<button>All</button>} />,
+    );
+    expect(container.firstChild).toHaveClass('vui-section-header--stacked');
+    rerender(<SectionHeader title="Inbox" action={<button>All</button>} />);
+    expect(container.firstChild).not.toHaveClass('vui-section-header--stacked');
+    rerender(<SectionHeader title="Inbox" subtitle="Three new" />);
+    expect(container.firstChild).not.toHaveClass('vui-section-header--stacked');
+  });
+
   it('shows a muted count inside the heading and the link', () => {
     const { rerender } = render(
       <SectionHeader title="Notifications" count={30} animateCount={false} />,
