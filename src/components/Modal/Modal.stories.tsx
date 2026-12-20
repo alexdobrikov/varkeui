@@ -147,3 +147,30 @@ export const WithHeaderActions: Story = {
     );
   },
 };
+
+const COVER =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160"><defs><linearGradient id="g" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><rect width="520" height="160" fill="url(#g)"/></svg>',
+  );
+
+/** Обложка у верхнего края: картинка во всю ширину окна, крестик поверх неё. */
+export const WithImage: Story = {
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open</Button>
+        <Modal
+          {...args}
+          open={open}
+          onClose={() => setOpen(false)}
+          image={COVER}
+          title="Move your lessons"
+          description="We will move your lessons from another platform for free."
+          actions={<Button onClick={() => setOpen(false)}>Contact support</Button>}
+        />
+      </>
+    );
+  },
+};

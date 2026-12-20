@@ -46,15 +46,16 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--vui-fact-icon-size);
+  /* min-width, а не width: шкала LevelMeter с пятью-шестью делениями шире значка и не должна залезать на текст. */
+  min-width: var(--vui-fact-icon-size);
   height: var(--vui-fact-icon-size);
   color: var(--vui-fact-icon-color);
   font-size: var(--vui-fact-icon-size);
 }
 
 .vui-fact__icon > svg {
-  width: 100%;
-  height: 100%;
+  width: var(--vui-fact-icon-size);
+  height: var(--vui-fact-icon-size);
   stroke-width: 1.75;
 }
 
