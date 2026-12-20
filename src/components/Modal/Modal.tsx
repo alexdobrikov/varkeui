@@ -25,6 +25,13 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'tit
   description?: ReactNode;
   /** Картинка или эмодзи над заголовком. С ней шапка выравнивается по центру. */
   icon?: ReactNode;
+  /**
+   * Обложка у верхнего края окна, во всю ширину и без отступов. URL или любой React-узел.
+   * Высоту задаёт сама картинка; ограничить её можно через `--vui-modal-image-height`.
+   */
+  image?: ReactNode;
+  /** alt для обложки, если `image` — URL. По умолчанию пустой: картинка декоративная. */
+  imageAlt?: string;
   /** Кнопки внизу. Встают в ряд равной ширины. */
   actions?: ReactNode;
   /** Кнопки в шапке справа от заголовка, перед крестиком: главное действие длинного окна. На узком экране уходят под заголовок. */
@@ -53,6 +60,8 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
     title,
     description,
     icon,
+    image,
+    imageAlt = '',
     actions,
     headerActions,
     size = 'md',
@@ -115,6 +124,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
         'vui-modal',
         `vui-modal--${size}`,
         icon != null && 'vui-modal--centered',
+        image != null && 'vui-modal--with-image',
         className,
       )}
       onCancel={handleCancel}
@@ -122,6 +132,15 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
     >
       <div className="vui-modal__panel">
         {closeButton}
+        {image != null && (
+          <div className="vui-modal__image">
+            {typeof image === 'string' ? (
+              <img src={image} alt={imageAlt} draggable={false} />
+            ) : (
+              image
+            )}
+          </div>
+        )}
         {(icon != null || title != null || description != null || headerActions != null) && (
           <header
             className={cx(

@@ -70,6 +70,29 @@ describe('Modal', () => {
     expect(container.querySelector('.vui-modal__actions')).toHaveTextContent('OK');
   });
 
+  it('renders a cover image from a URL at the top', () => {
+    const { container } = render(
+      <Modal open onClose={() => {}} title="T" image="/cover.png" imageAlt="Cover" />,
+    );
+    expect(container.querySelector('dialog')).toHaveClass('vui-modal--with-image');
+    const panel = container.querySelector('.vui-modal__panel')!;
+    const cover = panel.querySelector('.vui-modal__image')!;
+    expect(cover.querySelector('img')).toHaveAttribute('src', '/cover.png');
+    expect(screen.getByRole('img', { name: 'Cover' })).toBeInTheDocument();
+    // Обложка идёт перед шапкой.
+    expect(cover.compareDocumentPosition(panel.querySelector('.vui-modal__header')!)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
+  it('renders a custom cover node and keeps the header uncentered', () => {
+    const { container } = render(
+      <Modal open onClose={() => {}} title="T" image={<div data-testid="art" />} />,
+    );
+    expect(screen.getByTestId('art').parentElement).toHaveClass('vui-modal__image');
+    expect(container.querySelector('dialog')).not.toHaveClass('vui-modal--centered');
+  });
+
   it('renders header actions next to the title', () => {
     const { container } = render(
       <Modal

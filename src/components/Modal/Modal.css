@@ -117,6 +117,26 @@ html:has(.vui-modal[open]) {
   text-align: center;
 }
 
+/* Обложка во всю ширину: выходит за отступы панели и повторяет её верхние скругления. */
+.vui-modal__image {
+  flex: none;
+  margin: calc(var(--vui-modal-padding) * -1) calc(var(--vui-modal-padding) * -1) 0;
+  overflow: hidden;
+  border-radius: var(--vui-modal-radius) var(--vui-modal-radius) 0 0;
+}
+
+.vui-modal__image > img {
+  display: block;
+  width: 100%;
+  height: var(--vui-modal-image-height, auto);
+  object-fit: cover;
+}
+
+/* Крестик поверх обложки, без подложки. */
+.vui-modal--with-image .vui-modal__close {
+  z-index: 1;
+}
+
 .vui-modal__icon {
   display: flex;
   justify-content: center;

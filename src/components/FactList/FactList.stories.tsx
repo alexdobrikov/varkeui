@@ -108,3 +108,17 @@ export const WithoutIcons: Story = {
     </FactList>
   ),
 };
+
+/** Шкала на шесть делений шире значка: ячейка расширяется, текст не наезжает. */
+export const WideMeter: Story = {
+  render: () => (
+    <FactList size="sm">
+      <Fact icon={<LevelMeter max={6} value={2} />} label="For whom">
+        Elementary
+      </Fact>
+      <Fact icon={<LevelMeter max={6} value={5} />} label="Level">
+        Advanced
+      </Fact>
+    </FactList>
+  ),
+};
