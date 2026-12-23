@@ -1,5 +1,11 @@
 # varkeui
 
+## 0.28.1
+
+### Patch Changes
+
+- 5fec7cb: NumberInput: кнопки «−» и «+» больше не вылезают за рамку поля в Safari 26.
+
 ## 0.28.0
 
 ### Minor Changes
