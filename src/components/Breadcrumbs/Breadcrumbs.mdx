@@ -1,0 +1,76 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Breadcrumbs.stories';
+import { Breadcrumbs } from './Breadcrumbs';
+
+<Meta of={Stories} />
+
+# Breadcrumbs
+
+Путь от главной до текущей страницы. Ставьте над заголовком страницы, если до неё больше
+одного шага. Текущая страница выделена цветом и не ссылка.
+
+```tsx
+import { Breadcrumbs } from 'varkeui';
+```
+
+<Canvas of={Stories.Playground} />
+
+```tsx
+<Breadcrumbs
+  linkAs={Link}
+  items={[
+    { label: 'Главная', href: '/' },
+    { label: 'Статьи', href: '/blog' },
+    { label: 'Цифры на китайском языке' },
+  ]}
+/>
+```
+
+`linkAs` — ссылка из роутера (`next/link`), чтобы переход шёл без перезагрузки страницы.
+
+## Вложенность
+
+До четырёх крошек видны все. Если их больше, остаются первая и три последние, а середина
+прячется под «…» и открывается по нажатию. Порог задаёт `maxItems`.
+
+<Canvas of={Stories.Depth} />
+
+## Значки
+
+<Canvas of={Stories.WithIcons} />
+
+С `iconOnly` название остаётся только для скринридера: так можно поставить домик вместо «Главная».
+
+<Canvas of={Stories.HomeIconOnly} />
+
+## Размеры
+
+<Canvas of={Stories.Sizes} />
+
+## Длинное название
+
+Путь не переносится: на узком экране многоточием обрезается текущая страница.
+
+<Canvas of={Stories.LongTitle} />
+
+## Пропсы
+
+<ArgTypes of={Breadcrumbs} />
+
+## Доступность
+
+- `<nav>` с названием и список `<ol>`; у текущей страницы `aria-current="page"`.
+- Стрелки и значки декоративные, скринридер их не читает.
+- После нажатия на «…» фокус переходит на первую открывшуюся крошку.
+- Спрятанные ссылки остаются в HTML, поисковики их видят.
+
+## CSS-переменные
+
+| Переменная                         | По умолчанию             |
+| ---------------------------------- | ------------------------ |
+| `--vui-breadcrumbs-font-size`      | 13px / 14px / 16px       |
+| `--vui-breadcrumbs-icon-size`      | 14px / 16px / 18px       |
+| `--vui-breadcrumbs-separator-size` | 10px / 12px / 14px       |
+| `--vui-breadcrumbs-gap`            | 6px / 8px / 10px         |
+| `--vui-breadcrumbs-color`          | `--vui-color-text-muted` |
+| `--vui-breadcrumbs-current-color`  | `--vui-color-text`       |

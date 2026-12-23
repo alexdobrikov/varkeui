@@ -1,0 +1,168 @@
+.vui-breadcrumbs {
+  --vui-breadcrumbs-font-size: 14px;
+  --vui-breadcrumbs-icon-size: 16px;
+  --vui-breadcrumbs-separator-size: 12px;
+  --vui-breadcrumbs-gap: 8px;
+  --vui-breadcrumbs-color: var(--vui-color-text-muted);
+  --vui-breadcrumbs-current-color: var(--vui-color-text);
+
+  min-width: 0;
+  color: var(--vui-breadcrumbs-color);
+  font-family: var(--vui-font-family);
+  font-size: var(--vui-breadcrumbs-font-size);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.vui-breadcrumbs--sm {
+  --vui-breadcrumbs-font-size: 13px;
+  --vui-breadcrumbs-icon-size: 14px;
+  --vui-breadcrumbs-separator-size: 10px;
+  --vui-breadcrumbs-gap: 6px;
+}
+
+.vui-breadcrumbs--lg {
+  --vui-breadcrumbs-font-size: 16px;
+  --vui-breadcrumbs-icon-size: 18px;
+  --vui-breadcrumbs-separator-size: 14px;
+  --vui-breadcrumbs-gap: 10px;
+}
+
+/* Путь в одну строку: когда места мало, многоточием обрезается сначала текущая страница. */
+.vui-breadcrumbs__list {
+  display: flex;
+  align-items: center;
+  gap: 4px var(--vui-breadcrumbs-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vui-breadcrumbs--expanded .vui-breadcrumbs__list {
+  flex-wrap: wrap;
+}
+
+.vui-breadcrumbs__item {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--vui-breadcrumbs-gap);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vui-breadcrumbs__item[hidden] {
+  display: none;
+}
+
+/* «Главная» короткая: обрезанная до «Глав…» она только мешает. */
+.vui-breadcrumbs__item:first-child,
+.vui-breadcrumbs__item--more {
+  flex-shrink: 0;
+}
+
+/* Сжимается первой, но не до нуля: дальше ужимаются и разделы. */
+.vui-breadcrumbs__item--current {
+  flex-shrink: 9999;
+  min-width: min(8em, 100%);
+}
+
+.vui-breadcrumbs__separator {
+  flex: none;
+  width: var(--vui-breadcrumbs-separator-size);
+  height: var(--vui-breadcrumbs-separator-size);
+  opacity: 0.7;
+}
+
+.vui-breadcrumbs__link,
+.vui-breadcrumbs__text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vui-breadcrumbs__link {
+  position: relative;
+  border-radius: 6px;
+  transition: color 0.15s;
+}
+
+/* Нажимать удобнее, чем видно: один значок — слишком маленькая цель для пальца. */
+.vui-breadcrumbs__link::after {
+  position: absolute;
+  inset: -8px -4px;
+  content: '';
+}
+
+.vui-breadcrumbs__text[aria-current] {
+  color: var(--vui-breadcrumbs-current-color);
+}
+
+.vui-breadcrumbs__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Название есть в HTML для скринридера и поисковиков, на экране только значок. */
+.vui-breadcrumbs__label--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.vui-breadcrumbs__icon {
+  display: flex;
+  flex: none;
+}
+
+.vui-breadcrumbs__icon svg {
+  width: var(--vui-breadcrumbs-icon-size);
+  height: var(--vui-breadcrumbs-icon-size);
+}
+
+.vui-breadcrumbs__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Высота как у строки: кнопка не раздвигает путь. */
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.vui-breadcrumbs__more > svg {
+  width: var(--vui-breadcrumbs-icon-size);
+  height: var(--vui-breadcrumbs-icon-size);
+}
+
+@media (hover: hover) {
+  .vui-breadcrumbs__link:hover,
+  .vui-breadcrumbs__more:hover {
+    color: var(--vui-breadcrumbs-current-color);
+  }
+
+  .vui-breadcrumbs__more:hover {
+    background: var(--vui-color-surface);
+  }
+}
+
+.vui-breadcrumbs__link:focus-visible,
+.vui-breadcrumbs__more:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

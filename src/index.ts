@@ -2,6 +2,7 @@ export * from './components/Avatar';
 export * from './components/Badge';
 export * from './components/Banner';
 export * from './components/Bento';
+export * from './components/Breadcrumbs';
 export * from './components/Button';
 export * from './components/Checkbox';
 export * from './components/Chip';
