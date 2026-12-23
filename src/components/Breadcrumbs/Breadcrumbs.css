@@ -1,7 +1,7 @@
 .vui-breadcrumbs {
   --vui-breadcrumbs-font-size: 14px;
   --vui-breadcrumbs-icon-size: 16px;
-  --vui-breadcrumbs-separator-size: 14px;
+  --vui-breadcrumbs-separator-size: 12px;
   --vui-breadcrumbs-gap: 8px;
   --vui-breadcrumbs-color: var(--vui-color-text-muted);
   --vui-breadcrumbs-current-color: var(--vui-color-text);
@@ -17,14 +17,14 @@
 .vui-breadcrumbs--sm {
   --vui-breadcrumbs-font-size: 13px;
   --vui-breadcrumbs-icon-size: 14px;
-  --vui-breadcrumbs-separator-size: 12px;
+  --vui-breadcrumbs-separator-size: 10px;
   --vui-breadcrumbs-gap: 6px;
 }
 
 .vui-breadcrumbs--lg {
   --vui-breadcrumbs-font-size: 16px;
   --vui-breadcrumbs-icon-size: 18px;
-  --vui-breadcrumbs-separator-size: 16px;
+  --vui-breadcrumbs-separator-size: 14px;
   --vui-breadcrumbs-gap: 10px;
 }
 
