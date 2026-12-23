@@ -7,6 +7,7 @@
 @import '../components/NumberInput/NumberInput.css';
 @import '../components/ImageInput/ImageInput.css';
 @import '../components/Bento/Bento.css';
+@import '../components/Breadcrumbs/Breadcrumbs.css';
 @import '../components/Button/Button.css';
 /* После Button.css: правило :hover кнопки иначе сбросило бы блик. */
 @import '../components/ShineButton/ShineButton.css';

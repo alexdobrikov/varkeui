@@ -9,6 +9,7 @@ export { EyeOffIcon } from './EyeOffIcon';
 export { ImageIcon } from './ImageIcon';
 export { InfoIcon } from './InfoIcon';
 export { MinusIcon } from './MinusIcon';
+export { MoreIcon } from './MoreIcon';
 export { PlusIcon } from './PlusIcon';
 export { SearchIcon } from './SearchIcon';
 export { TrashIcon } from './TrashIcon';
