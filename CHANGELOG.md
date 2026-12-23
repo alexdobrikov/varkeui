@@ -1,5 +1,11 @@
 # varkeui
 
+## 0.28.0
+
+### Minor Changes
+
+- 90eac4e: Breadcrumbs: хлебные крошки со стрелками, значками и сворачиванием длинного пути в «…». Иконка `MoreIcon`.
+
 ## 0.27.0
 
 ### Minor Changes
