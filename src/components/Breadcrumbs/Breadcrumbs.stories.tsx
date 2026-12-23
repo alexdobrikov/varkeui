@@ -79,6 +79,19 @@ export const WithIcons: Story = {
   ),
 };
 
+/** Домик вместо названия главной. */
+export const HomeIconOnly: Story = {
+  render: () => (
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '#home', icon: <HomeIcon />, iconOnly: true },
+        { label: 'Reports', href: '#reports' },
+        { label: 'Export' },
+      ]}
+    />
+  ),
+};
+
 /** Длинное название текущей страницы обрезается, путь остаётся в одну строку. */
 export const LongTitle: Story = {
   render: () => (

@@ -85,8 +85,16 @@
 }
 
 .vui-breadcrumbs__link {
+  position: relative;
   border-radius: 6px;
   transition: color 0.15s;
+}
+
+/* Нажимать удобнее, чем видно: один значок — слишком маленькая цель для пальца. */
+.vui-breadcrumbs__link::after {
+  position: absolute;
+  inset: -8px -4px;
+  content: '';
 }
 
 .vui-breadcrumbs__text[aria-current] {
@@ -99,12 +107,20 @@
   white-space: nowrap;
 }
 
+/* Название есть в HTML для скринридера и поисковиков, на экране только значок. */
+.vui-breadcrumbs__label--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
 .vui-breadcrumbs__icon {
   display: flex;
   flex: none;
 }
 
-.vui-breadcrumbs__icon > svg {
+.vui-breadcrumbs__icon svg {
   width: var(--vui-breadcrumbs-icon-size);
   height: var(--vui-breadcrumbs-icon-size);
 }

@@ -17,6 +17,8 @@ export interface BreadcrumbItem {
   href?: string;
   /** Значок слева от названия. Декоративный — скринридер его не читает. */
   icon?: ReactNode;
+  /** Показать только значок, без названия: домик вместо «Главная». Скринридер прочитает `label`. */
+  iconOnly?: boolean;
 }
 
 export interface BreadcrumbsProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
@@ -94,6 +96,7 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
           const current = index === items.length - 1;
           // Спрятанные крошки остаются в HTML: ссылки видят поисковики.
           const hidden = index > 0 && index < firstTail;
+          const iconOnly = item.iconOnly === true && item.icon != null;
           const title = typeof item.label === 'string' ? item.label : undefined;
           const content = (
             <>
@@ -102,7 +105,14 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
                   {item.icon}
                 </span>
               )}
-              <span className="vui-breadcrumbs__label">{item.label}</span>
+              <span
+                className={cx(
+                  'vui-breadcrumbs__label',
+                  iconOnly && 'vui-breadcrumbs__label--hidden',
+                )}
+              >
+                {item.label}
+              </span>
             </>
           );
 

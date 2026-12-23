@@ -53,6 +53,16 @@ describe('Breadcrumbs', () => {
     expect(screen.getByTestId('icon').parentElement).toHaveAttribute('aria-hidden', 'true');
   });
 
+  it('keeps the label for screen readers when only the icon is shown', () => {
+    render(
+      <Breadcrumbs
+        items={[{ label: 'Home', href: '/', icon: <svg />, iconOnly: true }, { label: 'Page' }]}
+      />,
+    );
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(screen.getByText('Home')).toHaveClass('vui-breadcrumbs__label--hidden');
+  });
+
   it('uses a custom link element', () => {
     const RouterLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a data-router {...props} />
