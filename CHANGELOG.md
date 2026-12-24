@@ -1,5 +1,11 @@
 # varkeui
 
+## 0.29.1
+
+### Patch Changes
+
+- d4f33e1: Modal: заголовок стоит на одной линии с крестиком
+
 ## 0.29.0
 
 ### Minor Changes
