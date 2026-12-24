@@ -159,6 +159,14 @@ html:has(.vui-modal[open]) {
   letter-spacing: -0.01em;
 }
 
+/* Первая строка заголовка — по центру крестика: он 40 px и стоит в 16 px от верха. С обложкой, иконкой
+   или кнопками в шапке заголовок стоит иначе. */
+.vui-modal:not(.vui-modal--centered, .vui-modal--with-image)
+  .vui-modal__header:not(.vui-modal__header--actions)
+  > .vui-modal__title:first-child {
+  margin-top: calc(36px - 0.6em - var(--vui-modal-padding));
+}
+
 .vui-modal__count {
   color: var(--vui-color-text-muted);
   font-variant-numeric: tabular-nums;
