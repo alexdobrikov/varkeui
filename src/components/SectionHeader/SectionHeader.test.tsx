@@ -99,6 +99,16 @@ describe('SectionHeader', () => {
       expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
     });
 
+    it('never goes below the start when the frame time is behind the clock', () => {
+      const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementationOnce((tick) => {
+        tick(performance.now() - 50);
+        return 0;
+      });
+      const { container } = render(<SectionHeader title="Decks" count={40} />);
+      expect(shown(container)).toBe('0');
+      raf.mockRestore();
+    });
+
     it('animates from the previous value when count changes', () => {
       const { container, rerender } = render(<SectionHeader title="Decks" count={10} />);
       act(() => vi.advanceTimersByTime(800));

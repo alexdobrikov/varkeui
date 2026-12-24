@@ -77,3 +77,12 @@ export const CenteredEmpty: Story = {
     ),
   },
 };
+
+export const SmallEmpty: Story = {
+  args: {
+    ...CenteredEmpty.args,
+    size: 'sm',
+    headingAs: 'h3',
+    actions: <Button>Create a lesson</Button>,
+  },
+};

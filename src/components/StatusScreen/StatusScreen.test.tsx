@@ -50,6 +50,11 @@ describe('StatusScreen', () => {
     );
   });
 
+  it('applies the small size', () => {
+    const { container } = render(<StatusScreen title="Empty" size="sm" />);
+    expect(container.firstChild).toHaveClass('vui-status-screen--sm');
+  });
+
   it('forwards ref and extra props', () => {
     const ref = createRef<HTMLElement>();
     render(<StatusScreen ref={ref} title="Done" id="result" className="custom" />);

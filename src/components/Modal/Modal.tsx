@@ -10,6 +10,7 @@ import {
   type SyntheticEvent,
 } from 'react';
 import { CloseIcon } from '../../icons';
+import { CountUp } from '../../utils/CountUp';
 import { cx } from '../../utils/cx';
 import { IconButton } from '../Button';
 
@@ -21,6 +22,14 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'tit
   /** Пользователь хочет закрыть окно: крестик, Esc или клик по фону. Закрыть — поставить `open={false}`. */
   onClose: () => void;
   title?: ReactNode;
+  /** Число рядом с заголовком приглушённым цветом, как у `SectionHeader`: «Words 45». */
+  count?: ReactNode;
+  /**
+   * Анимировать числовой `count`: при каждом открытии окна он набегает от нуля. Строки и дробные
+   * числа выводятся как есть, при `prefers-reduced-motion` число сразу конечное.
+   * @default true
+   */
+  animateCount?: boolean;
   /** Текст под заголовком. */
   description?: ReactNode;
   /** Картинка или эмодзи над заголовком. С ней шапка выравнивается по центру. */
@@ -58,6 +67,8 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
     open,
     onClose,
     title,
+    count,
+    animateCount = true,
     description,
     icon,
     image,
@@ -156,6 +167,13 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
             {title != null && (
               <h2 id={titleId} className="vui-modal__title">
                 {title}
+                {/* Только в открытом окне: тогда счёт начинается заново при каждом открытии. */}
+                {open && count != null && (
+                  <>
+                    {' '}
+                    <CountUp value={count} animate={animateCount} className="vui-modal__count" />
+                  </>
+                )}
               </h2>
             )}
             {description != null && (

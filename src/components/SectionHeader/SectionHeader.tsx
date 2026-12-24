@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { ChevronRightIcon } from '../../icons';
 import { cx } from '../../utils/cx';
-import { useCountUp } from '../../utils/useCountUp';
+import { CountUp } from '../../utils/CountUp';
 
 export interface SectionHeaderProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -69,20 +69,8 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(func
   const linked = linkAs !== undefined || href !== undefined || onClick !== undefined;
   const Link: ElementType = linkAs ?? (href !== undefined ? 'a' : 'button');
   const buttonProps = Link === 'button' ? { type: 'button' } : {};
-  const shownCount = useCountUp(count, animateCount) as ReactNode;
-  const counting = shownCount !== count;
   const counter = count != null && (
-    <span className="vui-section-header__count">
-      {counting ? (
-        <>
-          {/* Скринридер читает конечное число, а не каждый кадр анимации. */}
-          <span aria-hidden="true">{shownCount}</span>
-          <span className="vui-section-header__count-final">{count}</span>
-        </>
-      ) : (
-        count
-      )}
-    </span>
+    <CountUp value={count} animate={animateCount} className="vui-section-header__count" />
   );
 
   return (

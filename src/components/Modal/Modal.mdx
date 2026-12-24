@@ -24,6 +24,12 @@ const [open, setOpen] = useState(false);
 <Modal open={open} onClose={() => setOpen(false)} title="Delete lesson?" actions={…} />;
 ```
 
+## Счётчик
+
+`count` — число рядом с заголовком приглушённым цветом, как у [SectionHeader](?path=/docs/components-sectionheader--docs): сколько слов в колоде, сколько файлов выбрано. Целое число набегает от нуля при каждом открытии, выключается `animateCount={false}`.
+
+<Canvas of={Stories.WithCount} />
+
 ## Форма
 
 `children` — содержимое окна: поля встают столбиком с отступом 20 px, длинная форма прокручивается внутри, шапка и кнопки остаются на месте. `actions` — кнопки внизу, в ряд равной ширины. `icon` — эмодзи или картинка над заголовком, с ней шапка центрируется.

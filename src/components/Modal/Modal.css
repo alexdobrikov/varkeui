@@ -159,6 +159,21 @@ html:has(.vui-modal[open]) {
   letter-spacing: -0.01em;
 }
 
+.vui-modal__count {
+  color: var(--vui-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Конечное число для скринридера, пока на экране идёт анимация. */
+.vui-modal__count-final {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .vui-modal__description {
   margin: 0;
   color: var(--vui-color-text-muted);

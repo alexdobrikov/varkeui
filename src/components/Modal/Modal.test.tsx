@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { Modal } from './Modal';
@@ -28,6 +28,34 @@ describe('Modal', () => {
     render(<Modal open onClose={() => {}} title="New lesson" description="Add a cover" />);
     const dialog = screen.getByRole('dialog', { name: 'New lesson' });
     expect(dialog).toHaveAccessibleDescription('Add a cover');
+  });
+
+  it('shows the count next to the title and in the dialog name', () => {
+    render(<Modal open onClose={() => {}} title="Words" count={0} animateCount={false} />);
+    expect(screen.getByRole('dialog', { name: 'Words 0' })).toBeInTheDocument();
+    expect(screen.getByText('0')).toHaveClass('vui-modal__count');
+  });
+
+  it('counts up from zero every time it opens', () => {
+    const shown = () =>
+      document.querySelector('.vui-modal__count [aria-hidden="true"]')?.textContent;
+    const modal = (open: boolean) => (
+      <Modal open={open} onClose={() => {}} title="Words" count={45} />
+    );
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    try {
+      const { rerender } = render(modal(false));
+      for (let i = 0; i < 2; i++) {
+        rerender(modal(true));
+        expect(shown()).toBe('0');
+        expect(screen.getByRole('dialog', { name: 'Words 45' })).toBeInTheDocument();
+        act(() => vi.advanceTimersByTime(800));
+        expect(screen.getByText('45')).toHaveClass('vui-modal__count');
+        rerender(modal(false));
+      }
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('calls onClose from the close button, Esc and the backdrop', async () => {

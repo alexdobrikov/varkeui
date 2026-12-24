@@ -72,6 +72,24 @@ function LessonForm() {
 }
 
 /** Форма в окне: иконка сверху центрирует шапку, кнопки внизу — равной ширины. */
+export const WithCount: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open deck</Button>
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Measure words"
+          count={45}
+          description="How to count people, books and animals."
+        />
+      </>
+    );
+  },
+};
+
 export const WithForm: Story = {
   render: function Render() {
     const [open, setOpen] = useState(true);

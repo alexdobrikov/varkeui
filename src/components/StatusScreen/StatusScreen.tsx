@@ -17,6 +17,11 @@ export interface StatusScreenProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
    */
   headingAs?: 'h1' | 'h2' | 'h3';
   /**
+   * `md` — отдельный экран, `sm` — пустой список или раздел внутри страницы: заголовок 22 px, текст 15 px.
+   * @default md
+   */
+  size?: 'sm' | 'md';
+  /**
    * Выравнивание текста и кнопок.
    * @default start
    */
@@ -37,6 +42,7 @@ export const StatusScreen = forwardRef<HTMLElement, StatusScreenProps>(function 
     icon,
     actions,
     headingAs: Heading = 'h2',
+    size = 'md',
     align = 'start',
     actionsLayout = 'stack',
     className,
@@ -50,6 +56,7 @@ export const StatusScreen = forwardRef<HTMLElement, StatusScreenProps>(function 
       {...rest}
       className={cx(
         'vui-status-screen',
+        size === 'sm' && 'vui-status-screen--sm',
         `vui-status-screen--${align}`,
         `vui-status-screen--actions-${actionsLayout}`,
         className,
