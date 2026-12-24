@@ -76,3 +76,10 @@
     --vui-status-screen-title-size: 30px;
   }
 }
+
+/* После медиазапроса: внутри страницы размер на телефоне тот же. */
+.vui-status-screen--sm {
+  --vui-status-screen-gap: 16px;
+  --vui-status-screen-title-size: 22px;
+  --vui-status-screen-description-size: 15px;
+}

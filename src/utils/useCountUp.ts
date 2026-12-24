@@ -42,7 +42,8 @@ export function useCountUp(target: unknown, enabled: boolean, duration = 700): u
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
+      // Время кадра бывает чуть раньше `start`: без нижней границы число мелькало отрицательным.
+      const progress = Math.min(1, Math.max(0, (now - start) / duration));
       const value = Math.round(from + (to - from) * easeOutCubic(progress));
       current.current = value;
       setShown(value);
