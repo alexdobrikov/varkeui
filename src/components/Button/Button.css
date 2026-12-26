@@ -100,7 +100,11 @@
   min-width: 0;
 }
 
+/* Строка высотой в кегль, а overflow нужен для многоточия: без запаса он срезает хвостики «р», «у», «g».
+   Внешний отступ гасит внутренний, поэтому размеры и положение подписи не меняются. */
 .vui-button__label {
+  margin-block: -0.25em;
+  padding-block: 0.25em;
   overflow: hidden;
   text-overflow: ellipsis;
 }
