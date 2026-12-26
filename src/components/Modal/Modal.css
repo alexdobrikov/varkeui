@@ -2,6 +2,8 @@
   --vui-modal-width: 520px;
   --vui-modal-radius: 32px;
   --vui-modal-padding: 28px;
+  /* Крестик 40 px: отступ от верхнего и правого края окна. */
+  --vui-modal-close-offset: 16px;
   --vui-modal-backdrop: rgb(0 0 0 / 0.55);
 
   box-sizing: border-box;
@@ -59,8 +61,8 @@ html:has(.vui-modal[open]) {
 /* Двойной класс: стили кнопки подключаются позже и иначе перебили бы позицию. */
 .vui-modal .vui-modal__close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: var(--vui-modal-close-offset);
+  right: var(--vui-modal-close-offset);
 }
 
 .vui-modal__header {
@@ -79,7 +81,7 @@ html:has(.vui-modal[open]) {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 12px;
-  margin-top: calc(16px - var(--vui-modal-padding));
+  margin-top: calc(var(--vui-modal-close-offset) - var(--vui-modal-padding));
 }
 
 .vui-modal__header--actions > * {
@@ -159,12 +161,12 @@ html:has(.vui-modal[open]) {
   letter-spacing: -0.01em;
 }
 
-/* Первая строка заголовка — по центру крестика: он 40 px и стоит в 16 px от верха. С обложкой, иконкой
+/* Первая строка заголовка — по центру крестика: он 40 px высотой. С обложкой, иконкой
    или кнопками в шапке заголовок стоит иначе. */
 .vui-modal:not(.vui-modal--centered, .vui-modal--with-image)
   .vui-modal__header:not(.vui-modal__header--actions)
   > .vui-modal__title:first-child {
-  margin-top: calc(36px - 0.6em - var(--vui-modal-padding));
+  margin-top: calc(var(--vui-modal-close-offset) + 20px - 0.6em - var(--vui-modal-padding));
 }
 
 .vui-modal__count {
@@ -216,11 +218,7 @@ html:has(.vui-modal[open]) {
    поэтому углы идут вровень с углами окна. */
 .vui-modal--compact {
   --vui-modal-padding: 12px;
-}
-
-.vui-modal--compact .vui-modal__close {
-  top: var(--vui-modal-padding);
-  right: var(--vui-modal-padding);
+  --vui-modal-close-offset: var(--vui-modal-padding);
 }
 
 .vui-modal--compact .vui-modal__close,
@@ -232,19 +230,13 @@ html:has(.vui-modal[open]) {
   gap: 8px;
 }
 
-/* По бокам тексту нужно больше воздуха, чем кнопкам. Сверху — половина разницы между крестиком (40 px)
-   и строкой заголовка (28.8 px): они стоят на одной линии. */
+/* Тексту нужно больше воздуха, чем кнопкам. */
 .vui-modal--compact .vui-modal__header {
-  padding: 5.6px 44px 0 16px;
+  padding: 0 44px 0 16px;
 }
 
 .vui-modal--compact.vui-modal--centered .vui-modal__header {
   padding: 16px 16px 0;
-}
-
-.vui-modal--compact .vui-modal__header--actions {
-  margin-top: 0;
-  padding-top: 0;
 }
 
 @keyframes vui-modal-in {

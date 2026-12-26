@@ -206,16 +206,16 @@ export const Compact: Story = {
           onClose={() => setOpen(false)}
           compact
           size="sm"
-          icon="👋"
-          title="Remove student?"
-          description="Anna will lose access to your lessons. The account and homework are kept."
+          icon="🗑️"
+          title="Delete photo?"
+          description="It will be removed from the album on all your devices."
           actions={
             <>
               <Button variant="secondary" onClick={() => setOpen(false)}>
                 Cancel
               </Button>
               <Button variant="danger" onClick={() => setOpen(false)}>
-                Remove
+                Delete
               </Button>
             </>
           }
