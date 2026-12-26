@@ -54,15 +54,22 @@ const [open, setOpen] = useState(false);
 
 <Canvas of={Stories.Sizes} />
 
+## Плотные поля
+
+`compact` — кнопки, содержимое и крестик стоят в 12 px от края окна, а их углы повторяют углы окна. Подходит для подтверждений и выбора из плиток. Заголовок и текст при этом сохраняют свой отступ. Поле меняется через `--vui-modal-padding`, скругления пересчитаются сами.
+
+<Canvas of={Stories.Compact} />
+
 ## Пропсы
 
 <ArgTypes of={Modal} />
 
 ## CSS-переменные
 
-| Переменная             | По умолчанию          |
-| ---------------------- | --------------------- |
-| `--vui-modal-width`    | 400px / 520px / 720px |
-| `--vui-modal-radius`   | 32px                  |
-| `--vui-modal-padding`  | 28px                  |
-| `--vui-modal-backdrop` | `rgb(0 0 0 / 0.55)`   |
+| Переменная                 | По умолчанию          |
+| -------------------------- | --------------------- |
+| `--vui-modal-width`        | 400px / 520px / 720px |
+| `--vui-modal-radius`       | 32px                  |
+| `--vui-modal-padding`      | 28px / 12px `compact` |
+| `--vui-modal-close-offset` | 16px / 12px `compact` |
+| `--vui-modal-backdrop`     | `rgb(0 0 0 / 0.55)`   |

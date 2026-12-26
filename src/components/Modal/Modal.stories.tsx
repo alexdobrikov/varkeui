@@ -192,3 +192,35 @@ export const WithImage: Story = {
     );
   },
 };
+
+/** Плотные поля: подтверждение с кнопками почти во всю ширину окна. */
+export const Compact: Story = {
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open</Button>
+        <Modal
+          {...args}
+          open={open}
+          onClose={() => setOpen(false)}
+          compact
+          size="sm"
+          icon="🗑️"
+          title="Delete photo?"
+          description="It will be removed from the album on all your devices."
+          actions={
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="danger" onClick={() => setOpen(false)}>
+                Delete
+              </Button>
+            </>
+          }
+        />
+      </>
+    );
+  },
+};
