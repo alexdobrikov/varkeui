@@ -232,13 +232,14 @@ html:has(.vui-modal[open]) {
   gap: 8px;
 }
 
-/* Тексту нужно больше воздуха, чем кнопкам. */
+/* По бокам тексту нужно больше воздуха, чем кнопкам. Сверху — половина разницы между крестиком (40 px)
+   и строкой заголовка (28.8 px): они стоят на одной линии. */
 .vui-modal--compact .vui-modal__header {
-  padding: 16px 44px 0 16px;
+  padding: 5.6px 44px 0 16px;
 }
 
 .vui-modal--compact.vui-modal--centered .vui-modal__header {
-  padding-inline: 16px;
+  padding: 16px 16px 0;
 }
 
 .vui-modal--compact .vui-modal__header--actions {
