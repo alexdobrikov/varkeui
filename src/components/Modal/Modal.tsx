@@ -51,6 +51,12 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'tit
    */
   size?: ModalSize;
   /**
+   * Плотные поля: кнопки, содержимое и крестик в 12 px от края, их углы повторяют углы окна.
+   * Для подтверждений и выбора из плиток.
+   * @default false
+   */
+  compact?: boolean;
+  /**
    * Закрывать по клику на затемнённый фон.
    * @default true
    */
@@ -76,6 +82,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
     actions,
     headerActions,
     size = 'md',
+    compact = false,
     closeOnBackdrop = true,
     closeLabel = 'Close',
     className,
@@ -134,6 +141,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
       className={cx(
         'vui-modal',
         `vui-modal--${size}`,
+        compact && 'vui-modal--compact',
         icon != null && 'vui-modal--centered',
         image != null && 'vui-modal--with-image',
         className,

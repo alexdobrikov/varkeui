@@ -212,6 +212,40 @@ html:has(.vui-modal[open]) {
   width: 100%;
 }
 
+/* Плотные поля: кнопки и крестик на одном расстоянии от края, их радиус — радиус окна минус поле,
+   поэтому углы идут вровень с углами окна. */
+.vui-modal--compact {
+  --vui-modal-padding: 12px;
+}
+
+.vui-modal--compact .vui-modal__close {
+  top: var(--vui-modal-padding);
+  right: var(--vui-modal-padding);
+}
+
+.vui-modal--compact .vui-modal__close,
+.vui-modal--compact .vui-modal__actions > .vui-button {
+  --vui-button-radius: max(0px, calc(var(--vui-modal-radius) - var(--vui-modal-padding)));
+}
+
+.vui-modal--compact .vui-modal__actions {
+  gap: 8px;
+}
+
+/* Тексту нужно больше воздуха, чем кнопкам. */
+.vui-modal--compact .vui-modal__header {
+  padding: 16px 44px 0 16px;
+}
+
+.vui-modal--compact.vui-modal--centered .vui-modal__header {
+  padding-inline: 16px;
+}
+
+.vui-modal--compact .vui-modal__header--actions {
+  margin-top: 0;
+  padding-top: 0;
+}
+
 @keyframes vui-modal-in {
   from {
     opacity: 0;

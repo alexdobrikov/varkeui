@@ -24,6 +24,13 @@ describe('Modal', () => {
     expect(dialog).not.toHaveAttribute('open');
   });
 
+  it('is compact only when asked', () => {
+    const { rerender } = render(<Modal open onClose={() => {}} title="Title" />);
+    expect(screen.getByRole('dialog')).not.toHaveClass('vui-modal--compact');
+    rerender(<Modal open onClose={() => {}} title="Title" compact />);
+    expect(screen.getByRole('dialog')).toHaveClass('vui-modal--compact');
+  });
+
   it('labels the dialog with title and description', () => {
     render(<Modal open onClose={() => {}} title="New lesson" description="Add a cover" />);
     const dialog = screen.getByRole('dialog', { name: 'New lesson' });
